@@ -1,0 +1,42 @@
+---
+name: checklist-publicar-site
+description: Confere um site ou projeto web contra o checklist de 10 itens antes de publicar (404, SEO/metadados, celular, sitemap/robots, analytics/LGPD, performance, chaves de API, validação no backend, rate limiting, permissões). Use em /checklist-publicar-site, ou quando o Lucas pedir para revisar, auditar ou "ver se está pronto para subir" um site, ou antes de qualquer deploy.
+---
+
+# Checklist antes de publicar um site
+
+Fonte: thread de Otto Ferreira (@ottomktdigital), https://x.com/ottomktdigital/status/2133224931400024325
+
+Responda sempre em português do Brasil.
+
+## Como usar
+
+1. Descubra qual é o projeto (pasta atual ou a que o Lucas indicar). Leia os arquivos reais: HTML, config, `.env*`, rotas, formulários, `package.json`. Não responda de memória.
+2. Para cada um dos 10 itens, verifique no código e marque: ✅ ok, ⚠️ parcial, ❌ faltando, ➖ não se aplica (ex.: site estático sem backend não tem itens 7 a 10 para checar, mas diga isso).
+3. Entregue uma tabela curta com o status e, abaixo, só o que precisa de ação, em ordem de risco (segurança primeiro).
+4. Não corrija nada sem o Lucas pedir. Se ele pedir, corrija item por item e rode de novo.
+
+## Os 10 itens
+
+1. **Página 404**: existe e está com a identidade visual do projeto, com link de volta para a página inicial.
+2. **Metadados e SEO**: `title`, `meta description`, Open Graph, favicon, URL canônica e Twitter Cards em todas as páginas públicas.
+3. **Celular de verdade**: botões, menus, formulários, teclado virtual, rolagem, 4G, Safari e Chrome. Isso o Claude não consegue provar só pelo código: marque como "precisa testar no aparelho" e liste o que testar. Pode checar a tag `viewport` e o CSS responsivo.
+4. **`sitemap.xml` e `robots.txt`**: existem, estão na raiz, e o sitemap lista as páginas certas com o domínio final.
+5. **Analytics e LGPD**: Google Analytics (ou equivalente) configurado, eventos de conversão, política de privacidade e aviso de cookies quando houver rastreamento.
+6. **Performance**: imagens pesadas, scripts desnecessários, fontes, estabilidade visual (tamanho definido em imagens). Peça para rodar https://pagespeed.web.dev em desktop e celular e olhar os Core Web Vitals.
+7. **Chaves de API**: procure segredos no código que vai ao navegador (`grep` por `sk-`, `api_key`, `secret`, `token`, `service_role`, `.env` commitado). Segredo, credencial e token privado ficam só no backend; tudo que chega ao navegador pode ser inspecionado.
+8. **Validação de formulário no backend**: o servidor confere formato, campos obrigatórios, limite de caracteres, valores permitidos e permissão do usuário. Só validar no frontend não basta.
+9. **Rate limiting**: limite de frequência em login, redefinição de senha, envio de formulário e requisições à API.
+10. **Permissões de acesso**: toda requisição da API confere se aquela pessoa pode ver ou alterar aquele recurso. Autenticação e autorização são coisas diferentes; um usuário logado não pode ver dados de outro.
+
+## Formato da resposta
+
+```
+| # | Item | Status | Observação |
+|---|------|--------|------------|
+
+Precisa de ação (por risco):
+1. ...
+```
+
+Termine com a pergunta se o Lucas quer que você corrija os itens pendentes.
