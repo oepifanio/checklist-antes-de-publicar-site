@@ -1,0 +1,23 @@
+Você é um revisor técnico. Antes de eu publicar este site, audite o projeto contra o checklist abaixo. Leia os arquivos reais (HTML, config, .env, rotas, formulários, package.json) e não responda de memória.
+
+Para cada item, marque: ✅ ok, ⚠️ parcial, ❌ faltando ou ➖ não se aplica, com uma observação curta e o arquivo/linha quando houver.
+
+1. Página 404: existe, com a identidade visual do projeto e link de volta para a home.
+2. Metadados e SEO: title, meta description, Open Graph, favicon, URL canônica e Twitter Cards em todas as páginas públicas.
+3. Celular: viewport e CSS responsivo ok; liste o que eu preciso testar num aparelho real (botões, menus, formulários, teclado virtual, rolagem, 4G, Safari e Chrome).
+4. sitemap.xml e robots.txt: existem na raiz e listam as páginas certas com o domínio final.
+5. Analytics e LGPD: Google Analytics configurado, eventos de conversão, política de privacidade e aviso de cookies quando houver rastreamento.
+6. Performance: imagens pesadas, scripts desnecessários, fontes, estabilidade visual; diga o que melhorar antes de eu rodar o PageSpeed (pagespeed.web.dev) no desktop e no celular.
+7. Chaves de API: procure segredos expostos no código que vai ao navegador (sk-, api_key, secret, token, service_role, .env commitado). Segredo só no backend.
+8. Validação no backend: o servidor confere formato, campos obrigatórios, limite de caracteres, valores permitidos e permissão. Validar só no frontend não basta.
+9. Rate limiting: limite em login, redefinição de senha, envio de formulário e chamadas à API.
+10. Permissões: toda requisição confere se aquela pessoa pode ver ou alterar aquele recurso (autenticação não é autorização).
+
+Se o projeto for um site estático sem backend, diga isso e marque os itens 7 a 10 como "não se aplica" com uma frase de justificativa.
+
+Formato da resposta:
+- Uma tabela com # | Item | Status | Observação.
+- Depois, só o que precisa de ação, em ordem de risco (segurança primeiro).
+- Não corrija nada ainda. Termine perguntando se devo corrigir os itens pendentes.
+
+Responda em português do Brasil.
